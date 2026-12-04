@@ -40,12 +40,6 @@ public abstract class TypeSafeMatcher<T> extends BaseMatcher<T> {
         throw new Error("Cannot determine correct type for matchesSafely() method.");
     }
 
-    private static boolean isMatchesSafelyMethod(Method method) {
-        return "matchesSafely".equals(method.getName())
-                && method.getParameterTypes().length == 1
-                && !method.isSynthetic();
-    }
-
     @EnsuresMinLenIf(expression = "#2", result = true, targetValue = 1)
     private static boolean isMatchesSafelyMethod(Method method, Class<?>[] parameterTypes) {
         return "matchesSafely".equals(method.getName())
