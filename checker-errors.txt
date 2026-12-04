@@ -1,4 +1,4 @@
-[ERROR] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/rules/TemporaryFolder.java:[281,70] error: [argument] incompatible argument for parameter endIndex of String.substring.
-  found   : int
-  required: @NonNegative int
+[ERROR] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/runner/FilterFactories.java:[23,9] error: cannot find symbol
+  symbol:   class MinLen
+  location: class FilterFactories
 [INFO] 1 error
