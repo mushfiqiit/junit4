@@ -75,11 +75,12 @@ public class ComparisonCompactor {
     }
 
     private String computeCommonPrefix() {
-    int begin = Math.max(0, fPrefix - fContextLength);
-    if (begin > fPrefix) {
-        begin = fPrefix;
-    }
-    return (fPrefix > fContextLength ? ELLIPSIS : "") + fExpected.substring(begin, fPrefix);
+        int prefix = fPrefix;
+        int context = fContextLength;
+        if (prefix > context) {
+            return ELLIPSIS + fExpected.substring(prefix - context, prefix);
+        }
+        return fExpected.substring(0, prefix);
     }
 
     private String computeCommonSuffix() {
