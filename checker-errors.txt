@@ -1,4 +1,4 @@
-[ERROR] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/runner/FilterFactories.java:[23,9] error: cannot find symbol
-  symbol:   class MinLen
-  location: class FilterFactories
+[ERROR] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/runners/model/TestClass.java:[206,28] error: [array.access.unsafe.high.constant] Potentially unsafe array access: the constant index 0 could be larger than the array's bound
+  found   : Constructor<? extends Object> []
+  required: @MinLen(1) -- an array guaranteed to have at least 1 elements
 [INFO] 1 error
