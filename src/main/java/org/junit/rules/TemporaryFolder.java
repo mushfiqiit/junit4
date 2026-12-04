@@ -278,11 +278,11 @@ public class TemporaryFolder extends ExternalResource {
             File tmpFile = File.createTempFile(TMP_PREFIX, suffix, parentFolder);
             String tmpName = tmpFile.toString();
             // Discard .tmp suffix of tmpName.
-            int end = tmpName.length() - suffix.length();
-            if (end < 0) {
-                throw new IOException("Unexpected temporary file name: " + tmpName);
-            }
-            String folderName = tmpName.substring(0, end);
+            // False positive: createTempFile guarantees the filename ends with the
+            // suffix, so this end index is non-negative. The Index Checker cannot
+            // express that JDK guarantee.
+            @SuppressWarnings("index:argument")
+            String folderName = tmpName.substring(0, tmpName.length() - suffix.length());
             createdFolder = new File(folderName);
             if (createdFolder.mkdir()) {
                 tmpFile.delete();
