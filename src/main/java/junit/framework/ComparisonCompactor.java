@@ -1,18 +1,25 @@
 package junit.framework;
 
+import org.checkerframework.checker.index.qual.NonNegative;
+import org.checkerframework.checker.index.qual.LTEqLengthOf;
+import org.checkerframework.checker.index.qual.IndexOrHigh;
+
+
 public class ComparisonCompactor {
 
     private static final String ELLIPSIS = "...";
     private static final String DELTA_END = "]";
     private static final String DELTA_START = "[";
 
-    private int fContextLength;
+    private @NonNegative int fContextLength;
     private String fExpected;
     private String fActual;
-    private int fPrefix;
+    private @LTEqLengthOf({"fExpected", "fActual"}) @NonNegative int fPrefix;
     private int fSuffix;
+    private @IndexOrHigh("fExpected") int fExpectedEnd;
+    private @IndexOrHigh("fActual") int fActualEnd;
 
-    public ComparisonCompactor(int contextLength, String expected, String actual) {
+    public ComparisonCompactor(@NonNegative int contextLength, String expected, String actual) {
         fContextLength = contextLength;
         fExpected = expected;
         fActual = actual;
@@ -26,13 +33,14 @@ public class ComparisonCompactor {
 
         findCommonPrefix();
         findCommonSuffix();
-        String expected = compactString(fExpected);
-        String actual = compactString(fActual);
+        String expected = compactString(fExpected, fPrefix, fExpectedEnd);
+        String actual = compactString(fActual, fPrefix, fActualEnd);
         return Assert.format(message, expected, actual);
     }
 
-    private String compactString(String source) {
-        String result = DELTA_START + source.substring(fPrefix, source.length() - fSuffix + 1) + DELTA_END;
+    private String compactString(String source, @IndexOrHigh("#1") int begin, @IndexOrHigh("#1") int end) {
+        String result = DELTA_START + source.substring(begin, end) + DELTA_END;
+
         if (fPrefix > 0) {
             result = computeCommonPrefix() + result;
         }
@@ -52,6 +60,7 @@ public class ComparisonCompactor {
         }
     }
 
+    
     private void findCommonSuffix() {
         int expectedSuffix = fExpected.length() - 1;
         int actualSuffix = fActual.length() - 1;
@@ -61,15 +70,23 @@ public class ComparisonCompactor {
             }
         }
         fSuffix = fExpected.length() - expectedSuffix;
+        fExpectedEnd = expectedSuffix + 1;
+        fActualEnd = actualSuffix + 1;
     }
 
     private String computeCommonPrefix() {
-        return (fPrefix > fContextLength ? ELLIPSIS : "") + fExpected.substring(Math.max(0, fPrefix - fContextLength), fPrefix);
+        int prefix = fPrefix;
+        int context = fContextLength;
+        if (prefix > context) {
+            return ELLIPSIS + fExpected.substring(prefix - context, prefix);
+        }
+        return fExpected.substring(0, prefix);
     }
 
     private String computeCommonSuffix() {
-        int end = Math.min(fExpected.length() - fSuffix + 1 + fContextLength, fExpected.length());
-        return fExpected.substring(fExpected.length() - fSuffix + 1, end) + (fExpected.length() - fSuffix + 1 < fExpected.length() - fContextLength ? ELLIPSIS : "");
+        int start = fExpectedEnd;
+        int end = Math.min(start + fContextLength, fExpected.length());
+        return fExpected.substring(start, end) + (start < fExpected.length() - fContextLength ? ELLIPSIS : "");
     }
 
     private boolean areStringsEqual() {

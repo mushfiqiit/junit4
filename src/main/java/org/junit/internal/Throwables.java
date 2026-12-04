@@ -11,7 +11,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
-
+import org.checkerframework.checker.index.qual.NonNegative;
 /**
  * Miscellaneous functions dealing with {@code Throwable}.
  *
@@ -84,10 +84,9 @@ public final class Throwables {
 
     private static List<String> getTrimmedStackTraceLines(Throwable exception) {
         List<StackTraceElement> stackTraceElements = Arrays.asList(exception.getStackTrace());
-        int linesToInclude = stackTraceElements.size();
-
         State state = State.PROCESSING_OTHER_CODE;
-        for (StackTraceElement stackTraceElement : asReversedList(stackTraceElements)) {
+        for (int linesToInclude = stackTraceElements.size(); linesToInclude > 0; linesToInclude--) {
+            StackTraceElement stackTraceElement = stackTraceElements.get(linesToInclude - 1);
             state = state.processStackTraceElement(stackTraceElement);
             if (state == State.DONE) {
                 List<String> trimmedLines = new ArrayList<String>(linesToInclude + 2);
@@ -100,7 +99,6 @@ public final class Throwables {
                 }
                 return trimmedLines;
             }
-            linesToInclude--;
         }
         return Collections.emptyList();
     }
@@ -131,7 +129,7 @@ public final class Throwables {
         if (exception.getCause() != null || hasSuppressed(exception)) {
             String fullTrace = getFullStackTrace(exception);
             BufferedReader reader = new BufferedReader(
-                    new StringReader(fullTrace.substring(exception.toString().length())));
+                    new StringReader(fullTrace.substring(Math.min(exception.toString().length(), fullTrace.length()))));
             List<String> causedByLines = new ArrayList<String>();
     
             try {
@@ -176,7 +174,7 @@ public final class Throwables {
             }
 
             @Override
-            public int size() {
+            public @NonNegative int size() {
                 return list.size();
             }
         };
