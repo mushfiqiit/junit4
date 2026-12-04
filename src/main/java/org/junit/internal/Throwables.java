@@ -84,13 +84,12 @@ public final class Throwables {
 
     private static List<String> getTrimmedStackTraceLines(Throwable exception) {
         List<StackTraceElement> stackTraceElements = Arrays.asList(exception.getStackTrace());
-        int linesToInclude = stackTraceElements.size();
-
         State state = State.PROCESSING_OTHER_CODE;
-        for (StackTraceElement stackTraceElement : asReversedList(stackTraceElements)) {
+        for (int linesToInclude = stackTraceElements.size(); linesToInclude > 0; linesToInclude--) {
+            StackTraceElement stackTraceElement = stackTraceElements.get(linesToInclude - 1);
             state = state.processStackTraceElement(stackTraceElement);
             if (state == State.DONE) {
-                List<String> trimmedLines = new ArrayList<String>(Math.max(0, linesToInclude + 2));
+                List<String> trimmedLines = new ArrayList<String>(linesToInclude + 2);
                 trimmedLines.add("");
                 for (StackTraceElement each : stackTraceElements.subList(0, linesToInclude)) {
                     trimmedLines.add("\tat " + each);
@@ -100,7 +99,6 @@ public final class Throwables {
                 }
                 return trimmedLines;
             }
-            linesToInclude--;
         }
         return Collections.emptyList();
     }
