@@ -9,6 +9,7 @@ import java.util.Enumeration;
 import java.util.List;
 import java.util.Vector;
 
+import javax.annotation.Nullable;
 import org.junit.internal.MethodSorter;
 import org.junit.internal.Throwables;
 
@@ -98,6 +99,7 @@ public class TestSuite implements Test {
         };
     }
 
+    @Nullable
     private String fName;
 
     private Vector<Test> fTests = new Vector<Test>(10); // Cannot convert this to List because it is used directly by some test runners
@@ -158,7 +160,7 @@ public class TestSuite implements Test {
     /**
      * Constructs an empty TestSuite.
      */
-    public TestSuite(String name) {
+    public TestSuite(@Nullable String name) {
         setName(name);
     }
 
@@ -221,6 +223,7 @@ public class TestSuite implements Test {
      * test suites have a name and this method
      * can return null.
      */
+    @Nullable
     public String getName() {
         return fName;
     }
@@ -246,7 +249,7 @@ public class TestSuite implements Test {
      *
      * @param name the name to set
      */
-    public void setName(String name) {
+    public void setName(@Nullable String name) {
         fName = name;
     }
 

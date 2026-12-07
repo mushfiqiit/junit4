@@ -8,6 +8,7 @@ import java.lang.reflect.Array;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 
+import javax.annotation.Nullable;
 import org.junit.Rule;
 
 /**
@@ -43,8 +44,10 @@ import org.junit.Rule;
  * @since 4.7
  */
 public class TemporaryFolder extends ExternalResource {
+    @Nullable
     private final File parentFolder;
     private final boolean assureDeletion;
+    @Nullable
     private File folder;
 
     private static final int TEMP_DIR_ATTEMPTS = 10000;
@@ -65,7 +68,7 @@ public class TemporaryFolder extends ExternalResource {
      * @param parentFolder folder where temporary resources will be created.
      * If {@code null} then system default temporary-file directory is used.
      */
-    public TemporaryFolder(File parentFolder) {
+    public TemporaryFolder(@Nullable File parentFolder) {
         this.parentFolder = parentFolder;
         this.assureDeletion = false;
     }
@@ -94,6 +97,7 @@ public class TemporaryFolder extends ExternalResource {
      * @since 4.13
      */
     public static class Builder {
+        @Nullable
         private File parentFolder;
         private boolean assureDeletion;
 
@@ -106,7 +110,7 @@ public class TemporaryFolder extends ExternalResource {
          *
          * @return this
          */
-        public Builder parentFolder(File parentFolder) {
+        public Builder parentFolder(@Nullable File parentFolder) {
             this.parentFolder = parentFolder;
             return this;
         }
@@ -232,7 +236,7 @@ public class TemporaryFolder extends ExternalResource {
         return createTemporaryFolderIn(getRoot());
     }
 
-    private static File createTemporaryFolderIn(File parentFolder) throws IOException {
+    private static File createTemporaryFolderIn(@Nullable File parentFolder) throws IOException {
         try {
             return createTemporaryFolderWithNioApi(parentFolder);
         } catch (ClassNotFoundException ignore) {
@@ -254,7 +258,7 @@ public class TemporaryFolder extends ExternalResource {
         }
     }
 
-    private static File createTemporaryFolderWithNioApi(File parentFolder) throws ClassNotFoundException, NoSuchMethodException, InvocationTargetException, IllegalAccessException {
+    private static File createTemporaryFolderWithNioApi(@Nullable File parentFolder) throws ClassNotFoundException, NoSuchMethodException, InvocationTargetException, IllegalAccessException {
         Class<?> filesClass = Class.forName("java.nio.file.Files");
         Object fileAttributeArray = Array.newInstance(Class.forName("java.nio.file.attribute.FileAttribute"), 0);
         Class<?> pathClass = Class.forName("java.nio.file.Path");
@@ -270,7 +274,7 @@ public class TemporaryFolder extends ExternalResource {
         return (File) pathClass.getDeclaredMethod("toFile").invoke(tempDir);
     }
 
-    private static File createTemporaryFolderWithFileApi(File parentFolder) throws IOException {
+    private static File createTemporaryFolderWithFileApi(@Nullable File parentFolder) throws IOException {
         File createdFolder = null;
         for (int i = 0; i < TEMP_DIR_ATTEMPTS; ++i) {
             // Use createTempFile to get a suitable folder name.

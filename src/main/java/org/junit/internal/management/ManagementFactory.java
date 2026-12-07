@@ -1,5 +1,6 @@
 package org.junit.internal.management;
 
+import javax.annotation.Nullable;
 import org.junit.internal.Classes;
 
 import java.lang.reflect.InvocationTargetException;
@@ -9,6 +10,7 @@ import java.lang.reflect.InvocationTargetException;
  */
 public class ManagementFactory {
   private static final class FactoryHolder {
+    @Nullable
     private static final Class<?> MANAGEMENT_FACTORY_CLASS;
 
     static {
@@ -21,6 +23,7 @@ public class ManagementFactory {
       MANAGEMENT_FACTORY_CLASS = managementFactoryClass;
     }
 
+    @Nullable
     static Object getBeanObject(String methodName) {
       if (MANAGEMENT_FACTORY_CLASS != null) {
         try {
@@ -45,7 +48,7 @@ public class ManagementFactory {
     private static final RuntimeMXBean RUNTIME_MX_BEAN =
         getBean(FactoryHolder.getBeanObject("getRuntimeMXBean"));
 
-    private static final RuntimeMXBean getBean(Object runtimeMxBean) {
+    private static final RuntimeMXBean getBean(@Nullable Object runtimeMxBean) {
       return runtimeMxBean != null
           ? new ReflectiveRuntimeMXBean(runtimeMxBean) : new FakeRuntimeMXBean();
     }
@@ -55,7 +58,7 @@ public class ManagementFactory {
     private static final ThreadMXBean THREAD_MX_BEAN =
         getBean(FactoryHolder.getBeanObject("getThreadMXBean"));
 
-    private static final ThreadMXBean getBean(Object threadMxBean) {
+    private static final ThreadMXBean getBean(@Nullable Object threadMxBean) {
       return threadMxBean != null
           ? new ReflectiveThreadMXBean(threadMxBean) : new FakeThreadMXBean();
     }

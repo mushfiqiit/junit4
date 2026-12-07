@@ -1,0 +1,368 @@
+[INFO] Scanning for projects...
+[INFO] Inspecting build with total of 1 modules
+[INFO] Installing Central Publishing features
+[WARNING] The project junit:junit:jar:4.13.3-SNAPSHOT uses prerequisites which is only intended for maven-plugin projects but not for non maven-plugin projects. For such purposes you should use the maven-enforcer-plugin. See https://maven.apache.org/enforcer/enforcer-rules/requireMavenVersion.html
+[INFO] 
+[INFO] ----------------------------< junit:junit >-----------------------------
+[INFO] Building JUnit 4.13.3-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:2.6.1:clean (default-clean) @ junit ---
+[INFO] Deleting /Users/mushfiqurrahmanchowdhury/Documents/junit4/target
+[INFO] 
+[INFO] --- enforcer:1.4:enforce (enforce-versions) @ junit ---
+[INFO] 
+[INFO] --- replacer:1.5.3:replace (default) @ junit ---
+[INFO] Replacement run on 1 file.
+[INFO] 
+[INFO] --- resources:2.7:resources (default-resources) @ junit ---
+[INFO] Using 'ISO-8859-1' encoding to copy filtered resources.
+[INFO] Copying 2 resources
+[INFO] Copying 1 resource
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ junit ---
+[WARNING]  Parameter 'compilerVersion' (user property 'maven.compiler.compilerVersion') is deprecated: This parameter is no longer evaluated by the underlying compilers, instead the actual version of the javac binary is automatically retrieved.
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 219 source files with javac [forked debug deprecation target 1.8] to target/classes
+[WARNING] [options] bootstrap class path not set in conjunction with -source 8
+[WARNING] [options] source value 8 is obsolete and will be removed in a future release
+[WARNING] [options] target value 8 is obsolete and will be removed in a future release
+[WARNING] [options] To suppress warnings about obsolete options, use -Xlint:-options.
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/junit/extensions/TestDecorator.java:[3,22] [deprecation] Assert in junit.framework has been deprecated
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/junit/framework/TestResult.java:[145,17] [removal] ThreadDeath in java.lang has been deprecated and marked for removal
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/experimental/theories/internal/Assignments.java:[122,18] [deprecation] newInstance() in Class has been deprecated
+  where T is a type-variable:
+    T extends Object declared in class Class
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/internal/runners/statements/FailOnTimeout.java:[145,24] [removal] isDaemon() in ThreadGroup has been deprecated and marked for removal
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/internal/runners/statements/FailOnTimeout.java:[151,27] [removal] setDaemon(boolean) in ThreadGroup has been deprecated and marked for removal
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/internal/runners/statements/FailOnTimeout.java:[286,50] [deprecation] getId() in Thread has been deprecated
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/runners/Parameterized.java:[406,35] [deprecation] newInstance() in Class has been deprecated
+  where T is a type-variable:
+    T extends Object declared in class Class
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/runners/parameterized/BlockJUnit4ClassRunnerWithParameters.java:[69,64] [deprecation] newInstance() in Class has been deprecated
+  where T is a type-variable:
+    T extends Object declared in class Class
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/validator/AnnotationValidatorFactory.java:[31,59] [deprecation] newInstance() in Class has been deprecated
+  where T is a type-variable:
+    T extends Object declared in class Class
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/junit/framework/TestSuite.java:[108,11] [NullAway] initializer method does not guarantee @NonNull field 'fName' (line 101) is initialized along all control-flow paths (remember to check for exceptions or early returns).
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/junit/framework/TestSuite.java:[161,11] [NullAway] initializer method does not guarantee @NonNull field 'fName' (line 101) is initialized along all control-flow paths (remember to check for exceptions or early returns).
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/junit/framework/TestSuite.java:[170,11] [NullAway] initializer method does not guarantee @NonNull field 'fName' (line 101) is initialized along all control-flow paths (remember to check for exceptions or early returns).
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/junit/framework/TestCase.java:[87,11] [NullAway] initializer method does not guarantee @NonNull field 'fName' (line 81) is initialized along all control-flow paths (remember to check for exceptions or early returns).
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/junit/framework/TestCase.java:[88,14] [NullAway] assigning @Nullable expression to @NonNull field
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/junit/framework/TestCase.java:[172,40] [NullAway] dereferenced expression 'runMethod' is @Nullable
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/junit/framework/Assert.java:[31,19] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/junit/framework/Assert.java:[47,20] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/junit/framework/Assert.java:[64,13] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/junit/framework/Assert.java:[86,21] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/junit/framework/Assert.java:[107,21] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/junit/framework/Assert.java:[129,21] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/junit/framework/Assert.java:[151,21] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/junit/framework/Assert.java:[166,21] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/junit/framework/Assert.java:[181,21] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/junit/framework/Assert.java:[196,21] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/junit/framework/Assert.java:[211,21] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/junit/framework/Assert.java:[226,21] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/junit/framework/Assert.java:[241,21] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/junit/framework/Assert.java:[248,22] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/junit/framework/Assert.java:[296,19] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/junit/framework/Assert.java:[315,22] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/junit/framework/TestFailure.java:[58,8] [NullAway] returning @Nullable expression from method with @NonNull return type
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/junit/framework/ComparisonFailure.java:[36,103] [NullAway] passing @Nullable parameter 'super.getMessage()' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/runner/Description.java:[45,31] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/runner/Description.java:[58,31] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/runner/Description.java:[73,31] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/runner/Description.java:[110,31] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/runner/Description.java:[141,60] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/runner/Description.java:[148,69] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/runner/Description.java:[276,8] [NullAway] returning @Nullable expression from method with @NonNull return type
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/runner/Description.java:[296,12] [NullAway] returning @Nullable expression from method with @NonNull return type
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/runner/Description.java:[302,12] [NullAway] returning @Nullable expression from method with @NonNull return type
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/runner/Description.java:[319,58] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/runner/Result.java:[39,11] [NullAway] initializer method does not guarantee @NonNull field 'serializedForm' (line 37) is initialized along all control-flow paths (remember to check for exceptions or early returns).
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/runner/Result.java:[48,12] [NullAway] initializer method does not guarantee @NonNull field 'serializedForm' (line 37) is initialized along all control-flow paths (remember to check for exceptions or early returns).
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/runner/notification/Failure.java:[88,8] [NullAway] returning @Nullable expression from method with @NonNull return type
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/junit/runner/BaseTestRunner.java:[32,30] [NullAway] @NonNull static field 'fPreferences' not initialized
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/junit/runner/BaseTestRunner.java:[98,12] [NullAway] returning @Nullable expression from method with @NonNull return type
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/junit/runner/BaseTestRunner.java:[109,12] [NullAway] returning @Nullable expression from method with @NonNull return type
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/junit/runner/BaseTestRunner.java:[112,12] [NullAway] returning @Nullable expression from method with @NonNull return type
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/junit/runner/BaseTestRunner.java:[124,12] [NullAway] returning @Nullable expression from method with @NonNull return type
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/junit/runner/BaseTestRunner.java:[134,12] [NullAway] returning @Nullable expression from method with @NonNull return type
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/junit/runner/BaseTestRunner.java:[137,12] [NullAway] returning @Nullable expression from method with @NonNull return type
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/junit/runner/BaseTestRunner.java:[173,8] [NullAway] returning @Nullable expression from method with @NonNull return type
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/Assert.java:[53,19] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/Assert.java:[75,20] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/Assert.java:[96,13] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/Assert.java:[146,21] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/Assert.java:[177,24] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/Assert.java:[213,24] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/Assert.java:[251,24] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/Assert.java:[267,24] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/Assert.java:[300,26] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/Assert.java:[329,26] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/Assert.java:[354,26] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/Assert.java:[379,26] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/Assert.java:[404,26] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/Assert.java:[429,26] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/Assert.java:[454,26] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/Assert.java:[485,26] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/Assert.java:[516,26] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/Assert.java:[633,21] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/Assert.java:[658,21] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/Assert.java:[685,21] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/Assert.java:[701,21] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/Assert.java:[723,22] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/Assert.java:[748,19] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/Assert.java:[783,19] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/Assert.java:[812,22] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/Assert.java:[981,28] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/internal/AssumptionViolatedException.java:[54,13] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/internal/AssumptionViolatedException.java:[75,32] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/internal/AssumptionViolatedException.java:[75,38] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/internal/AssumptionViolatedException.java:[85,32] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/internal/AssumptionViolatedException.java:[85,38] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/ComparisonFailure.java:[49,103] [NullAway] passing @Nullable parameter 'super.getMessage()' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/runners/MethodSorters.java:[25,8] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/experimental/categories/Categories.java:[122,66] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/experimental/categories/Categories.java:[134,44] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/experimental/categories/Categories.java:[286,12] [NullAway] returning @Nullable expression from method with @NonNull return type
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/experimental/categories/Categories.java:[324,44] [NullAway] passing @Nullable parameter 'annotation == null ? null : annotation.value()' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/experimental/categories/Categories.java:[334,44] [NullAway] passing @Nullable parameter 'annotation == null ? null : annotation.value()' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/runners/Suite.java:[33,29] [NullAway] passing @Nullable parameter '(Class<?>) null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/runners/Suite.java:[81,13] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/runners/Suite.java:[81,35] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/runners/ParentRunner.java:[75,29] [NullAway] assigning @Nullable expression to @NonNull field
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/runners/ParentRunner.java:[241,51] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/runners/ParentRunner.java:[255,49] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/runners/ParentRunner.java:[279,47] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/runners/ParentRunner.java:[280,46] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/runners/ParentRunner.java:[570,33] [NullAway] passing @Nullable parameter 'rule != null ? rule.order() : null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/runners/model/TestClass.java:[221,12] [NullAway] returning @Nullable expression from method with @NonNull return type
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/runners/model/FrameworkMember.java:[29,16] [NullAway] returning @Nullable expression from method with @NonNull return type
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/experimental/categories/ExcludeCategories.java:[44,24] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/experimental/categories/IncludeCategories.java:[44,42] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/experimental/max/MaxCore.java:[119,37] [NullAway] passing @Nullable parameter '(Class<?>) null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/experimental/max/MaxCore.java:[122,52] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/experimental/max/MaxCore.java:[154,12] [NullAway] returning @Nullable expression from method with @NonNull return type
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/experimental/max/MaxCore.java:[169,19] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/experimental/max/MaxHistory.java:[95,8] [NullAway] returning @Nullable expression from method with @NonNull return type
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/experimental/max/MaxHistory.java:[107,8] [NullAway] returning @Nullable expression from method with @NonNull return type
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/experimental/max/MaxHistory.java:[128,35] [NullAway] unboxing of a @Nullable expression 'starts.get(description)'
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/experimental/theories/ParameterSignature.java:[110,12] [NullAway] returning @Nullable expression from method with @NonNull return type
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/experimental/theories/ParameterSignature.java:[123,8] [NullAway] returning @Nullable expression from method with @NonNull return type
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/experimental/theories/ParameterSignature.java:[132,8] [NullAway] returning @Nullable expression from method with @NonNull return type
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/runners/BlockJUnit4ClassRunner.java:[443,12] [NullAway] returning @Nullable expression from method with @NonNull return type
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/runners/RuleContainer.java:[59,91] [NullAway] passing @Nullable parameter 'orderValues.get(rule)' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/runners/RuleContainer.java:[62,89] [NullAway] passing @Nullable parameter 'orderValues.get(rule)' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/experimental/theories/internal/AllMembersSupplier.java:[34,48] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/experimental/theories/internal/AllMembersSupplier.java:[84,63] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/internal/Throwables.java:[47,8] [NullAway] returning @Nullable expression from method with @NonNull return type
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/internal/Throwables.java:[114,12] [NullAway] returning @Nullable expression from method with @NonNull return type
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/internal/builders/AllDefaultPossibilitiesBuilder.java:[42,8] [NullAway] returning @Nullable expression from method with @NonNull return type
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/internal/builders/JUnit3Builder.java:[13,8] [NullAway] returning @Nullable expression from method with @NonNull return type
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/internal/builders/AnnotatedBuilder.java:[90,8] [NullAway] returning @Nullable expression from method with @NonNull return type
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/internal/builders/AnnotatedBuilder.java:[97,12] [NullAway] returning @Nullable expression from method with @NonNull return type
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/internal/builders/IgnoredBuilder.java:[13,8] [NullAway] returning @Nullable expression from method with @NonNull return type
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/internal/builders/NullBuilder.java:[9,8] [NullAway] returning @Nullable expression from method with @NonNull return type
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/internal/builders/SuiteMethodBuilder.java:[13,8] [NullAway] returning @Nullable expression from method with @NonNull return type
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/internal/management/ManagementFactory.java:[12,34] [NullAway] @NonNull static field 'ManagementFactory$FactoryHolder.MANAGEMENT_FACTORY_CLASS' not initialized
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/internal/management/ManagementFactory.java:[21,31] [NullAway] assigning @Nullable expression to @NonNull field
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/internal/management/ManagementFactory.java:[40,6] [NullAway] returning @Nullable expression from method with @NonNull return type
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/internal/management/ReflectiveRuntimeMXBean.java:[17,32] [NullAway] @NonNull static field 'ReflectiveRuntimeMXBean$Holder.getInputArgumentsMethod' not initialized
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/internal/management/ReflectiveRuntimeMXBean.java:[30,30] [NullAway] assigning @Nullable expression to @NonNull field
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/internal/management/ReflectiveThreadMXBean.java:[16,24] [NullAway] @NonNull static field 'ReflectiveThreadMXBean$Holder.getThreadCpuTimeMethod' not initialized
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/internal/management/ReflectiveThreadMXBean.java:[17,24] [NullAway] @NonNull static field 'ReflectiveThreadMXBean$Holder.isThreadCpuTimeSupportedMethod' not initialized
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/internal/management/ReflectiveThreadMXBean.java:[35,29] [NullAway] assigning @Nullable expression to @NonNull field
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/internal/management/ReflectiveThreadMXBean.java:[36,37] [NullAway] assigning @Nullable expression to @NonNull field
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/internal/requests/ClassRequest.java:[49,16] [NullAway] returning @Nullable expression from method with @NonNull return type
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/internal/requests/MemoizingRequest.java:[11,28] [NullAway] @NonNull field 'runner' not initialized
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/internal/runners/ErrorReportingRunner.java:[71,43] [NullAway] passing @Nullable parameter 'cause.getCause()' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/internal/runners/JUnit4ClassRunner.java:[91,57] [NullAway] passing @Nullable parameter 'e.getCause()' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/internal/runners/TestMethod.java:[45,12] [NullAway] returning @Nullable expression from method with @NonNull return type
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/internal/runners/MethodRoadie.java:[65,24] [NullAway] returning @Nullable expression from method with @NonNull return type
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/internal/runners/statements/FailOnTimeout.java:[138,12] [NullAway] returning @Nullable expression from method with @NonNull return type
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/internal/runners/statements/FailOnTimeout.java:[175,12] [NullAway] returning @Nullable expression from method with @NonNull return type
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/internal/runners/statements/FailOnTimeout.java:[228,12] [NullAway] returning @Nullable expression from method with @NonNull return type
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/internal/runners/statements/FailOnTimeout.java:[247,8] [NullAway] returning @Nullable expression from method with @NonNull return type
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/internal/runners/statements/FailOnTimeout.java:[305,12] [NullAway] returning @Nullable expression from method with @NonNull return type
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/rules/ErrorCollector.java:[95,12] [NullAway] returning @Nullable expression from method with @NonNull return type
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/rules/ErrorCollector.java:[98,12] [NullAway] returning @Nullable expression from method with @NonNull return type
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/rules/TemporaryFolder.java:[68,11] [NullAway] initializer method does not guarantee @NonNull field 'folder' (line 48) is initialized along all control-flow paths (remember to check for exceptions or early returns).
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/rules/TemporaryFolder.java:[77,14] [NullAway] initializer method does not guarantee @NonNull field 'folder' (line 48) is initialized along all control-flow paths (remember to check for exceptions or early returns).
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/rules/TemporaryFolder.java:[58,13] [NullAway] passing @Nullable parameter '(File) null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/rules/TemporaryFolder.java:[100,18] [NullAway] initializer method does not guarantee @NonNull field 'parentFolder' (line 97) is initialized along all control-flow paths (remember to check for exceptions or early returns).
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/rules/TemporaryFolder.java:[223,62] [NullAway] dereferenced expression 'relativePath' is @Nullable
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/rules/TemporaryFolder.java:[291,58] [NullAway] dereferenced expression 'createdFolder' is @Nullable
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/rules/TestName.java:[28,28] [NullAway] @NonNull field 'name' not initialized
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/runners/Parameterized.java:[382,27] [NullAway] assigning @Nullable expression to @NonNull field
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/runners/Parameterized.java:[424,67] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/runners/parameterized/BlockJUnit4ClassRunnerWithParameters.java:[162,33] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/runners/parameterized/BlockJUnit4ClassRunnerWithParameters.java:[168,37] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/runners/parameterized/BlockJUnit4ClassRunnerWithParameters.java:[168,59] [NullAway] passing @Nullable parameter 'paramCount == 0 ? (Object[]) null : parameters' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/runners/parameterized/BlockJUnit4ClassRunnerWithParameters.java:[180,32] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/runners/parameterized/BlockJUnit4ClassRunnerWithParameters.java:[186,37] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/runners/parameterized/BlockJUnit4ClassRunnerWithParameters.java:[186,59] [NullAway] passing @Nullable parameter 'paramCount == 0 ? (Object[]) null : parameters' where @NonNull is required
+    (see http://t.uber.com/nullaway )
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  12.439 s
+[INFO] Finished at: 2026-12-06T23:06:41-05:00
+[INFO] ------------------------------------------------------------------------

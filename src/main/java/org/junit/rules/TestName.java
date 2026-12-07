@@ -1,5 +1,6 @@
 package org.junit.rules;
 
+import javax.annotation.Nullable;
 import org.junit.runner.Description;
 
 /**
@@ -25,6 +26,7 @@ import org.junit.runner.Description;
  * @since 4.7
  */
 public class TestName extends TestWatcher {
+    @Nullable
     private volatile String name;
 
     @Override
@@ -35,6 +37,7 @@ public class TestName extends TestWatcher {
     /**
      * @return the name of the currently-running test method
      */
+    @Nullable
     public String getMethodName() {
         return name;
     }

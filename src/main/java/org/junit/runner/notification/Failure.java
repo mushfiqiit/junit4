@@ -2,6 +2,7 @@ package org.junit.runner.notification;
 
 import java.io.Serializable;
 
+import javax.annotation.Nullable;
 import org.junit.internal.Throwables;
 import org.junit.runner.Description;
 
@@ -84,6 +85,7 @@ public class Failure implements Serializable {
      *
      * @return the message of the thrown exception
      */
+    @Nullable
     public String getMessage() {
         return getException().getMessage();
     }

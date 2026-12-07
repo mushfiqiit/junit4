@@ -9,6 +9,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import javax.annotation.Nullable;
 
 public class ParameterSignature {
     
@@ -99,11 +100,13 @@ public class ParameterSignature {
         return getAnnotation(type) != null;
     }
 
+    @Nullable
     public <T extends Annotation> T findDeepAnnotation(Class<T> annotationType) {
         Annotation[] annotations2 = annotations;
         return findDeepAnnotation(annotations2, annotationType, 3);
     }
 
+    @Nullable
     private <T extends Annotation> T findDeepAnnotation(
             Annotation[] annotations, Class<T> annotationType, int depth) {
         if (depth == 0) {

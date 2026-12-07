@@ -3,6 +3,7 @@ package org.junit.internal.runners;
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Method;
 
+import javax.annotation.Nullable;
 import junit.extensions.TestDecorator;
 import junit.framework.AssertionFailedError;
 import junit.framework.Test;
@@ -59,6 +60,7 @@ public class JUnit38ClassRunner extends Runner implements Filterable, Orderable 
             return test.getClass();
         }
 
+        @Nullable
         private String getName(Test test) {
             if (test instanceof TestCase) {
                 return ((TestCase) test).getName();

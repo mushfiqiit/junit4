@@ -8,6 +8,7 @@ import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.Set;
 
+import javax.annotation.Nullable;
 import org.junit.runner.Description;
 import org.junit.runner.manipulation.Filter;
 import org.junit.runner.manipulation.NoTestsRemainException;
@@ -142,29 +143,29 @@ public class Categories extends Suite {
             return exclude(true, categories);
         }
 
-        public static CategoryFilter categoryFilter(boolean matchAnyInclusions, Set<Class<?>> inclusions,
-                                                    boolean matchAnyExclusions, Set<Class<?>> exclusions) {
+        public static CategoryFilter categoryFilter(boolean matchAnyInclusions, @Nullable Set<Class<?>> inclusions,
+                                                    boolean matchAnyExclusions, @Nullable Set<Class<?>> exclusions) {
             return new CategoryFilter(matchAnyInclusions, inclusions, matchAnyExclusions, exclusions);
         }
 
         @Deprecated
-        public CategoryFilter(Class<?> includedCategory, Class<?> excludedCategory) {
+        public CategoryFilter(@Nullable Class<?> includedCategory, @Nullable Class<?> excludedCategory) {
             includedAny = true;
             excludedAny = true;
             included = nullableClassToSet(includedCategory);
             excluded = nullableClassToSet(excludedCategory);
         }
 
-        protected CategoryFilter(boolean matchAnyIncludes, Set<Class<?>> includes,
-                                 boolean matchAnyExcludes, Set<Class<?>> excludes) {
+        protected CategoryFilter(boolean matchAnyIncludes, @Nullable Set<Class<?>> includes,
+                                 boolean matchAnyExcludes, @Nullable Set<Class<?>> excludes) {
             includedAny = matchAnyIncludes;
             excludedAny = matchAnyExcludes;
             included = copyAndRefine(includes);
             excluded = copyAndRefine(excludes);
         }
 
-        private CategoryFilter(boolean matchAnyIncludes, Class<?>[] inclusions,
-                               boolean matchAnyExcludes, Class<?>[] exclusions) {
+        private CategoryFilter(boolean matchAnyIncludes, @Nullable Class<?>[] inclusions,
+                               boolean matchAnyExcludes, @Nullable Class<?>[] exclusions) {
             includedAny = matchAnyIncludes; 
             excludedAny = matchAnyExcludes;
             included = createSet(inclusions);
@@ -281,12 +282,13 @@ public class Categories extends Suite {
             return categories;
         }
 
+        @Nullable
         private static Description parentDescription(Description description) {
             Class<?> testClass= description.getTestClass();
             return testClass == null ? null : Description.createSuiteDescription(testClass);
         }
 
-        private static Class<?>[] directCategories(Description description) {
+        private static Class<?>[] directCategories(@Nullable Description description) {
             if (description == null) {
                 return new Class<?>[0];
             }
@@ -295,7 +297,7 @@ public class Categories extends Suite {
             return annotation == null ? new Class<?>[0] : annotation.value();
         }
 
-        private static Set<Class<?>> copyAndRefine(Set<Class<?>> classes) {
+        private static Set<Class<?>> copyAndRefine(@Nullable Set<Class<?>> classes) {
             Set<Class<?>> c= new LinkedHashSet<Class<?>>();
             if (classes != null) {
                 c.addAll(classes);
@@ -348,7 +350,7 @@ public class Categories extends Suite {
         return false;
     }
 
-    private static Set<Class<?>> createSet(Class<?>[] classes) {
+    private static Set<Class<?>> createSet(@Nullable Class<?>[] classes) {
         // Not throwing a NPE if t is null is a bad idea, but it's the behavior from JUnit 4.12
         // for include(boolean, Class<?>...) and exclude(boolean, Class<?>...)
         if (classes == null || classes.length == 0) {
@@ -365,7 +367,7 @@ public class Categories extends Suite {
             : new LinkedHashSet<Class<?>>(Arrays.asList(classes));
     }
 
-    private static Set<Class<?>> nullableClassToSet(Class<?> nullableClass) {
+    private static Set<Class<?>> nullableClassToSet(@Nullable Class<?> nullableClass) {
         // Not throwing a NPE if t is null is a bad idea, but it's the behavior from JUnit 4.11
         // for CategoryFilter(Class<?> includedCategory, Class<?> excludedCategory)
         return nullableClass == null

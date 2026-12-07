@@ -13,6 +13,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
 
+import javax.annotation.Nullable;
 import org.junit.runner.notification.Failure;
 import org.junit.runner.notification.RunListener;
 
@@ -34,6 +35,7 @@ public class Result implements Serializable {
     private final AtomicLong startTime;
 
     /** Only set during deserialization process. */
+    @Nullable
     private SerializedForm serializedForm;
 
     public Result() {

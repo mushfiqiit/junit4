@@ -3,6 +3,7 @@ package org.junit.runners;
 import java.lang.reflect.Method;
 import java.util.Comparator;
 
+import javax.annotation.Nullable;
 import org.junit.internal.MethodSorter;
 
 /**
@@ -29,12 +30,14 @@ public enum MethodSorters {
      */
     DEFAULT(MethodSorter.DEFAULT);
 
+    @Nullable
     private final Comparator<Method> comparator;
 
-    private MethodSorters(Comparator<Method> comparator) {
+    private MethodSorters(@Nullable Comparator<Method> comparator) {
         this.comparator = comparator;
     }
 
+    @Nullable
     public Comparator<Method> getComparator() {
         return comparator;
     }

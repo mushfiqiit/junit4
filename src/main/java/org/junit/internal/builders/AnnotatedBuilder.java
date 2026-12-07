@@ -1,5 +1,6 @@
 package org.junit.internal.builders;
 
+import javax.annotation.Nullable;
 import org.junit.runner.RunWith;
 import org.junit.runner.Runner;
 import org.junit.runners.model.InitializationError;
@@ -78,6 +79,7 @@ public class AnnotatedBuilder extends RunnerBuilder {
     }
 
     @Override
+    @Nullable
     public Runner runnerForClass(Class<?> testClass) throws Exception {
         for (Class<?> currentTestClass = testClass; currentTestClass != null;
              currentTestClass = getEnclosingClassForNonStaticMemberClass(currentTestClass)) {
@@ -90,6 +92,7 @@ public class AnnotatedBuilder extends RunnerBuilder {
         return null;
     }
 
+    @Nullable
     private Class<?> getEnclosingClassForNonStaticMemberClass(Class<?> currentTestClass) {
         if (currentTestClass.isMemberClass() && !Modifier.isStatic(currentTestClass.getModifiers())) {
             return currentTestClass.getEnclosingClass();

@@ -3,11 +3,13 @@ package org.junit.internal.requests;
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
 
+import javax.annotation.Nullable;
 import org.junit.runner.Request;
 import org.junit.runner.Runner;
 
 abstract class MemoizingRequest extends Request {
     private final Lock runnerLock = new ReentrantLock();
+    @Nullable
     private volatile Runner runner;
 
     @Override

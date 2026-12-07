@@ -3,6 +3,7 @@ package org.junit.internal;
 import java.io.IOException;
 import java.io.ObjectOutputStream;
 
+import javax.annotation.Nullable;
 import org.hamcrest.Description;
 import org.hamcrest.Matcher;
 import org.hamcrest.SelfDescribing;
@@ -23,16 +24,19 @@ public class AssumptionViolatedException extends RuntimeException implements Sel
      * serialization compatibility. 
      * See https://github.com/junit-team/junit4/issues/976
      */
+    @Nullable
     private final String fAssumption;
     private final boolean fValueMatcher;
+    @Nullable
     private final Object fValue;
+    @Nullable
     private final Matcher<?> fMatcher;
 
     /**
      * @deprecated Please use {@link org.junit.AssumptionViolatedException} instead.
      */
     @Deprecated
-    public AssumptionViolatedException(String assumption, boolean hasValue, Object value, Matcher<?> matcher) {
+    public AssumptionViolatedException(@Nullable String assumption, boolean hasValue, @Nullable Object value, @Nullable Matcher<?> matcher) {
         this.fAssumption = assumption;
         this.fValue = value;
         this.fMatcher = matcher;
@@ -50,7 +54,7 @@ public class AssumptionViolatedException extends RuntimeException implements Sel
      * @deprecated Please use {@link org.junit.AssumptionViolatedException} instead.
      */
     @Deprecated
-    public AssumptionViolatedException(Object value, Matcher<?> matcher) {
+    public AssumptionViolatedException(@Nullable Object value, Matcher<?> matcher) {
         this(null, true, value, matcher);
     }
 
@@ -61,7 +65,7 @@ public class AssumptionViolatedException extends RuntimeException implements Sel
      * @deprecated Please use {@link org.junit.AssumptionViolatedException} instead.
      */
     @Deprecated
-    public AssumptionViolatedException(String assumption, Object value, Matcher<?> matcher) {
+    public AssumptionViolatedException(String assumption, @Nullable Object value, Matcher<?> matcher) {
         this(assumption, true, value, matcher);
     }
 

@@ -3,6 +3,7 @@ package org.junit.internal.builders;
 import java.util.Arrays;
 import java.util.List;
 
+import javax.annotation.Nullable;
 import org.junit.runner.Runner;
 import org.junit.runners.model.RunnerBuilder;
 
@@ -25,6 +26,7 @@ public class AllDefaultPossibilitiesBuilder extends RunnerBuilder {
     }
 
     @Override
+    @Nullable
     public Runner runnerForClass(Class<?> testClass) throws Throwable {
         List<RunnerBuilder> builders = Arrays.asList(
                 ignoredBuilder(),

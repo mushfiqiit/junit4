@@ -1,5 +1,6 @@
 package junit.framework;
 
+import javax.annotation.Nullable;
 import org.junit.internal.Throwables;
 
 
@@ -54,6 +55,7 @@ public class TestFailure {
     /**
      * Returns a String containing the message from the thrown exception.
      */
+    @Nullable
     public String exceptionMessage() {
         return thrownException().getMessage();
     }

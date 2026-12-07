@@ -6,6 +6,7 @@ import java.lang.reflect.Method;
 import java.lang.reflect.Type;
 import java.util.List;
 
+import javax.annotation.Nullable;
 import org.junit.internal.runners.model.ReflectiveCallable;
 
 /**
@@ -51,7 +52,7 @@ public class FrameworkMethod extends FrameworkMember<FrameworkMethod> {
      * parameters {@code params}. {@link InvocationTargetException}s thrown are
      * unwrapped, and their causes rethrown.
      */
-    public Object invokeExplosively(final Object target, final Object... params)
+    public Object invokeExplosively(@Nullable final Object target, @Nullable final Object... params)
             throws Throwable {
         return new ReflectiveCallable() {
             @Override

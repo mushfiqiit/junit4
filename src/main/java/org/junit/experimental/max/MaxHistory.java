@@ -11,6 +11,7 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.Map;
 
+import javax.annotation.Nullable;
 import org.junit.runner.Description;
 import org.junit.runner.Result;
 import org.junit.runner.notification.Failure;
@@ -91,6 +92,7 @@ public class MaxHistory implements Serializable {
         }
     }
 
+    @Nullable
     Long getFailureTimestamp(Description key) {
         return fFailureTimestamps.get(key.toString());
     }
@@ -103,6 +105,7 @@ public class MaxHistory implements Serializable {
         return !fDurations.containsKey(key.toString());
     }
 
+    @Nullable
     Long getTestDuration(Description key) {
         return fDurations.get(key.toString());
     }

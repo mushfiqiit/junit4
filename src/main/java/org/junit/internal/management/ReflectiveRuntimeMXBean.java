@@ -1,5 +1,6 @@
 package org.junit.internal.management;
 
+import javax.annotation.Nullable;
 import org.junit.internal.Classes;
 
 import java.lang.reflect.InvocationTargetException;
@@ -14,6 +15,7 @@ final class ReflectiveRuntimeMXBean implements RuntimeMXBean {
   private final Object runtimeMxBean;
 
   private static final class Holder {
+    @Nullable
     private static final Method getInputArgumentsMethod;
     static {
       Method inputArguments = null;
