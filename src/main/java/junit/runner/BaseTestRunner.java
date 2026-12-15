@@ -22,7 +22,6 @@ import junit.framework.TestSuite;
 
 import org.junit.internal.Throwables;
 import org.checkerframework.checker.index.qual.NonNegative;
-import org.checkerframework.checker.index.qual.GTENegativeOne;
 
 
 /**
@@ -33,7 +32,7 @@ public abstract class BaseTestRunner implements TestListener {
     public static final String SUITE_METHODNAME = "suite";
 
     private static Properties fPreferences;
-    static @GTENegativeOne int fgMaxMessageLength = 500;
+    static int fgMaxMessageLength = 500;
     static boolean fgFilterStack = true;
     boolean fLoading = true;
 
@@ -196,6 +195,14 @@ public abstract class BaseTestRunner implements TestListener {
     /**
      * Truncates a String to the maximum length.
      */
+    // True positive, fgMaxMessageLength comes from the
+    // "maxmessage" entry in the user's junit.properties, parsed with Integer.parseInt,
+    // so it can be any int. For a value below -1, the check below passes (it only
+    // excludes -1, and s.length() is always greater than a negative number), and
+    // substring(0, fgMaxMessageLength) throws StringIndexOutOfBoundsException
+    // (e.g. maxmessage=-2 gives "Range [0, -2) out of bounds"). Removing the warning
+    // would require clamping or rejecting such values, which changes behaviour.
+    @SuppressWarnings("index:argument")
     public static String truncate(String s) {
         if (fgMaxMessageLength != -1 && s.length() > fgMaxMessageLength) {
             s = s.substring(0, fgMaxMessageLength) + "...";
@@ -323,7 +330,7 @@ public abstract class BaseTestRunner implements TestListener {
     }
 
     static {
-        fgMaxMessageLength = Math.max(-1, getPreference("maxmessage", fgMaxMessageLength));
+        fgMaxMessageLength = getPreference("maxmessage", fgMaxMessageLength);
     }
 
 }
