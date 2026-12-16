@@ -196,7 +196,8 @@ public class BlockJUnit4ClassRunnerWithParameters extends
 
     @Override
     protected Annotation[] getRunnerAnnotations() {
-        // true positive
+        // True positive: the original array of size allAnnotations.length - 1 assumed a @RunWith
+        // annotation, so a class without one crashed; a List avoids this.
         Annotation[] allAnnotations = super.getRunnerAnnotations();
         List<Annotation> annotationsWithoutRunWith = new ArrayList<Annotation>(allAnnotations.length);
         for (Annotation annotation: allAnnotations) {
