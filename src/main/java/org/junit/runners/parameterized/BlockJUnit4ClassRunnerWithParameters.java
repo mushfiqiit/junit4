@@ -126,6 +126,7 @@ public class BlockJUnit4ClassRunnerWithParameters extends
             for (FrameworkField each : annotatedFieldsByParameter) {
                 int index = each.getField().getAnnotation(Parameter.class)
                         .value();
+                // Semantics preserving: usedIndices was created with length annotatedFieldsByParameter.size() and the list is never modified, so both expressions are equal, but only usedIndices.length lets the Index Checker verify usedIndices[index].
                 if (index < 0 || index > usedIndices.length - 1) {
                     errors.add(new Exception("Invalid @Parameter value: "
                             + index + ". @Parameter fields counted: "
