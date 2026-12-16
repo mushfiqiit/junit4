@@ -147,10 +147,13 @@ public class Assignments {
         return getActualValues(start, stop);
     }
 
-    @SuppressWarnings("index:argument") // false positive: 0 <= assignedSize
     public Object[] getAllArguments() throws CouldNotGenerateValueException {
         @NonNegative int assignedSize=assigned.size();
-        return getActualValues(0, assignedSize);
+        // False positive: getActualValues requires start < stop + 1, here 0 < assignedSize + 1.
+        // This always holds because assignedSize is a List size and is therefore >= 0
+        @SuppressWarnings("index:argument")
+        Object[] allArguments = getActualValues(0, assignedSize);
+        return allArguments;
     }
 
 
