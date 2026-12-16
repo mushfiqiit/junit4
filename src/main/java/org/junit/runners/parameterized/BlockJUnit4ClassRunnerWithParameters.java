@@ -72,6 +72,7 @@ public class BlockJUnit4ClassRunnerWithParameters extends
             Field field = each.getField();
             Parameter annotation = field.getAnnotation(Parameter.class);
             int index = annotation.value();
+            // True positive: an @Parameter index can be any number, and only validateFields(), which a subclass can override, checks that it is below the number of parameters.
             if (index >= parameters.length) {
                 throw new Exception("Invalid @Parameter value: " + index
                         + ". Available parameters: " + parameters.length + ".");
