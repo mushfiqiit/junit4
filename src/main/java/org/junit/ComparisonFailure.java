@@ -1,7 +1,6 @@
 package org.junit;
 
-import org.checkerframework.checker.index.qual.LTEqLengthOf;
-import org.checkerframework.checker.index.qual.LTLengthOf;
+import org.checkerframework.checker.index.qual.IndexOrHigh;
 import org.checkerframework.checker.index.qual.NonNegative;
 
 /**
@@ -109,45 +108,55 @@ public class ComparisonFailure extends AssertionError {
             }
         }
 
-        private String sharedPrefix() {
+        // Same loop as the old sharedPrefix(), but returns where the shared prefix ends instead of the prefix.
+        private @IndexOrHigh({"expected", "actual"}) int sharedPrefixEnd() {
             int end = Math.min(expected.length(), actual.length());
             for (int i = 0; i < end; i++) {
                 if (expected.charAt(i) != actual.charAt(i)) {
-                    return expected.substring(0, i);
+                    return i;
                 }
             }
-            return expected.substring(0, end);
+            return end;
         }
 
-        private String sharedSuffix(String prefix) {
-            int expectedIndex = expected.length() - 1;
-            int actualIndex = actual.length() - 1;
-            while (expectedIndex >= prefix.length() && actualIndex >= prefix.length()
-                    && expected.charAt(expectedIndex) == actual.charAt(actualIndex)) {
-                expectedIndex--;
-                actualIndex--;
+        // Same loop as the old sharedSuffix(), but returns where the shared suffix starts in source instead of the suffix.
+        private @IndexOrHigh("#1") int sharedSuffixStart(String source, String other, @IndexOrHigh({"#1", "#2"}) int prefixEnd) {
+            int sourceIndex = source.length() - 1;
+            int otherIndex = other.length() - 1;
+            while (sourceIndex >= prefixEnd && otherIndex >= prefixEnd
+                    && source.charAt(sourceIndex) == other.charAt(otherIndex)) {
+                sourceIndex--;
+                otherIndex--;
             }
-            return expected.substring(expectedIndex + 1);
+            return sourceIndex + 1;
         }
 
         private class DiffExtractor {
             private final String sharedPrefix;
             private final String sharedSuffix;
+            private final @IndexOrHigh({"expected", "actual"}) int prefixEnd;
+            private final @IndexOrHigh("expected") int expectedSuffixStart;
+            private final @IndexOrHigh("actual") int actualSuffixStart;
 
             /**
              * Can not be instantiated outside {@link org.junit.ComparisonFailure.ComparisonCompactor}.
              */
             private DiffExtractor() {
-                sharedPrefix = sharedPrefix();
-                sharedSuffix = sharedSuffix(sharedPrefix);
+                // Semantics preserving: sharedPrefix and sharedSuffix are the same strings as before. The indexes
+                // kept alongside them are exactly the begin and end that extractDiff used to compute.
+                prefixEnd = sharedPrefixEnd();
+                expectedSuffixStart = sharedSuffixStart(expected, actual, prefixEnd);
+                actualSuffixStart = sharedSuffixStart(actual, expected, prefixEnd);
+                sharedPrefix = expected.substring(0, prefixEnd);
+                sharedSuffix = expected.substring(expectedSuffixStart);
             }
 
             public String expectedDiff() {
-                return extractDiff(expected);
+                return extractDiff(expected, prefixEnd, expectedSuffixStart);
             }
 
             public String actualDiff() {
-                return extractDiff(actual);
+                return extractDiff(actual, prefixEnd, actualSuffixStart);
             }
 
             public String compactPrefix() {
@@ -165,12 +174,7 @@ public class ComparisonFailure extends AssertionError {
                 return sharedSuffix.substring(0, contextLength) + ELLIPSIS;
             }
 
-            private String extractDiff(String source) {
-                int begin = sharedPrefix.length();
-                int end = source.length() - sharedSuffix.length();
-                if (end < begin) {
-                    throw new IllegalStateException("prefix and suffix overlap");
-                }
+            private String extractDiff(String source, @IndexOrHigh("#1") int begin, @IndexOrHigh("#1") int end) {
                 return DIFF_START + source.substring(begin, end) + DIFF_END;
             }
         }
