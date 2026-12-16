@@ -60,7 +60,6 @@ public class ComparisonCompactor {
         }
     }
 
-    
     private void findCommonSuffix() {
         int expectedSuffix = fExpected.length() - 1;
         int actualSuffix = fActual.length() - 1;
