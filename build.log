@@ -26,9 +26,6 @@
 [INFO] Invalid value for maxmem '3g'. Ignoring this option.
 [INFO] Recompiling the module because of changed source code.
 [INFO] Compiling 219 source files with javac [forked debug deprecation target 1.8] to target/classes
-[INFO] -------------------------------------------------------------
-[WARNING] COMPILATION WARNING : 
-[INFO] -------------------------------------------------------------
 [WARNING] [options] bootstrap class path not set in conjunction with -source 8
 [WARNING] [options] source value 8 is obsolete and will be removed in a future release
 [WARNING] [options] target value 8 is obsolete and will be removed in a future release
@@ -52,31 +49,9 @@
 [WARNING] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/validator/AnnotationValidatorFactory.java:[31,59] [deprecation] newInstance() in Class has been deprecated
   where T is a type-variable:
     T extends Object declared in class Class
-[INFO] 15 warnings 
-[INFO] -------------------------------------------------------------
-[INFO] -------------------------------------------------------------
-[ERROR] COMPILATION ERROR : 
-[INFO] -------------------------------------------------------------
-[ERROR] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/experimental/theories/ParameterSignature.java:[45,106] error: [assignment] incompatible types in assignment.
-  found   : Annotation @SameLen("method.getParameterAnnotations()") [] []
-  required: Annotation @SameLen("parameterTypes") [] []
-[INFO] 1 error
-[INFO] -------------------------------------------------------------
 [INFO] ------------------------------------------------------------------------
-[INFO] BUILD FAILURE
+[INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------
-[INFO] Total time:  44.057 s
-[INFO] Finished at: 2026-12-15T22:51:56-05:00
+[INFO] Total time:  45.540 s
+[INFO] Finished at: 2026-12-16T00:29:14-05:00
 [INFO] ------------------------------------------------------------------------
-[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.13.0:compile (default-compile) on project junit: Compilation failure
-[ERROR] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/experimental/theories/ParameterSignature.java:[45,106] error: [assignment] incompatible types in assignment.
-[ERROR]   found   : Annotation @SameLen("method.getParameterAnnotations()") [] []
-[ERROR]   required: Annotation @SameLen("parameterTypes") [] []
-[ERROR] 
-[ERROR] -> [Help 1]
-[ERROR] 
-[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
-[ERROR] Re-run Maven using the -X switch to enable full debug logging.
-[ERROR] 
-[ERROR] For more information about the errors and possible solutions, please read the following articles:
-[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

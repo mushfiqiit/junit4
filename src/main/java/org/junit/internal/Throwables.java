@@ -128,8 +128,13 @@ public final class Throwables {
     private static List<String> getCauseStackTraceLines(Throwable exception) {
         if (exception.getCause() != null || hasSuppressed(exception)) {
             String fullTrace = getFullStackTrace(exception);
-            BufferedReader reader = new BufferedReader(
-                    new StringReader(fullTrace.substring(Math.min(exception.toString().length(), fullTrace.length()))));
+            // True positive: fullTrace comes from exception.printStackTrace(), which normally
+            // starts with exception.toString(). A Throwable subclass can override either method
+            // so that fullTrace is shorter, and substring then throws
+            // StringIndexOutOfBoundsException. Preventing that would change behaviour.
+            @SuppressWarnings("index:argument")
+            String causeTrace = fullTrace.substring(exception.toString().length());
+            BufferedReader reader = new BufferedReader(new StringReader(causeTrace));
             List<String> causedByLines = new ArrayList<String>();
     
             try {

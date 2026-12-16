@@ -1,4 +1,0 @@
-[ERROR] /Users/mushfiqurrahmanchowdhury/Documents/junit4/src/main/java/org/junit/experimental/theories/ParameterSignature.java:[45,106] error: [assignment] incompatible types in assignment.
-  found   : Annotation @SameLen("method.getParameterAnnotations()") [] []
-  required: Annotation @SameLen("parameterTypes") [] []
-[INFO] 1 error
