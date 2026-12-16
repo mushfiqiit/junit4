@@ -125,11 +125,16 @@ public class Assignments {
         return cls.newInstance();
     }
 
-    @SuppressWarnings("index:argument") // suppressed due to false positive
-    public Object[] getConstructorArguments() 
+    public Object[] getConstructorArguments()
             throws CouldNotGenerateValueException {
         @NonNegative int count = getConstructorParameterCount();
-        return getActualValues(0, count); // false positive because count is nonnegative
+        // It is a false positive and I added a suppression because of that. Upon removing the suppression, 
+        // it throws an error where the checker requires that "0<count+1" should hold
+        // which does hold because count is annotated NonNegative. 
+        // However, the checker is unable to verify it.
+        @SuppressWarnings("index:argument")
+        Object[] constructorArguments = getActualValues(0, count);
+        return constructorArguments;
     }
 
     public Object[] getMethodArguments() throws CouldNotGenerateValueException {
