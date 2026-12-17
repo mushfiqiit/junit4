@@ -37,13 +37,9 @@ public class ParameterSignature {
     }
     
     public static ArrayList<ParameterSignature> signatures(Method method) {
-        Class<?>[] parameterTypes = method.getParameterTypes();
-        // False positive: for a Method, the JDK guarantees one annotation array per
-        // parameter (it throws AnnotationFormatError otherwise), but its return types
-        // carry no @SameLen annotation, so the checker cannot see it.
-        @SuppressWarnings("index:assignment")
-        Annotation @SameLen("parameterTypes") [][] parameterAnnotations = method.getParameterAnnotations();
-        return signatures(parameterTypes, parameterAnnotations);
+        // Verified using the @SameLen assumption in checker-stubs/Method.astub.
+        return signatures(method.getParameterTypes(), method
+                .getParameterAnnotations());
     }
 
     public static List<ParameterSignature> signatures(Constructor<?> constructor) {

@@ -712,6 +712,8 @@
                             <compilerArgs combine.children="append">
                                 <arg>-Xmaxerrs</arg><arg>10000</arg>
                                 <arg>-Xmaxwarns</arg><arg>10000</arg>
+                                <!-- Stub file stating JDK facts the checker cannot see -->
+                                <arg>-Astubs=${project.basedir}/checker-stubs/Method.astub</arg>
                                 <!-- The forked javac (fork=true) needs these on JDK 9+ -->
                                 <arg>-J--add-exports=jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED</arg>
                                 <arg>-J--add-exports=jdk.compiler/com.sun.tools.javac.code=ALL-UNNAMED</arg>
