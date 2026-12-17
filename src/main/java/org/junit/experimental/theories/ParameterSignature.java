@@ -10,6 +10,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import org.checkerframework.checker.index.qual.SameLen;
+
 public class ParameterSignature {
     
     private static final Map<Class<?>, Class<?>> CONVERTABLE_TYPES_MAP = buildConvertableTypesMap();
@@ -35,17 +37,24 @@ public class ParameterSignature {
     }
     
     public static ArrayList<ParameterSignature> signatures(Method method) {
+        // Verified using the @SameLen assumption in checker-stubs/Method.astub.
         return signatures(method.getParameterTypes(), method
                 .getParameterAnnotations());
     }
 
     public static List<ParameterSignature> signatures(Constructor<?> constructor) {
-        return signatures(constructor.getParameterTypes(), constructor
-                .getParameterAnnotations());
+        Class<?>[] parameterTypes = constructor.getParameterTypes();
+        // True positive: for a constructor of a local class that captures variables,
+        // the JDK returns fewer annotation arrays than parameter types, so the loop
+        // throws ArrayIndexOutOfBoundsException. JUnit's runner never passes such a
+        // constructor, but a direct caller could. A length check would change behaviour.
+        @SuppressWarnings("index:assignment")
+        Annotation @SameLen("parameterTypes") [][] parameterAnnotations = constructor.getParameterAnnotations();
+        return signatures(parameterTypes, parameterAnnotations);
     }
 
     private static ArrayList<ParameterSignature> signatures(
-            Class<?>[] parameterTypes, Annotation[][] parameterAnnotations) {
+            Class<?>[] parameterTypes, Annotation @SameLen("#1") [][] parameterAnnotations) {
         ArrayList<ParameterSignature> sigs = new ArrayList<ParameterSignature>();
         for (int i = 0; i < parameterTypes.length; i++) {
             sigs.add(new ParameterSignature(parameterTypes[i],

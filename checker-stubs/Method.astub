@@ -1,0 +1,12 @@
+package java.lang.reflect;
+
+import java.lang.annotation.Annotation;
+
+import org.checkerframework.checker.index.qual.SameLen;
+
+public final class Method extends Executable {
+    // Assumption: for a Method, the JDK returns one annotation array per parameter
+    // (it throws AnnotationFormatError otherwise), so this array has the same length
+    // as getParameterTypes().
+    public Annotation @SameLen("this.getParameterTypes()") [][] getParameterAnnotations();
+}

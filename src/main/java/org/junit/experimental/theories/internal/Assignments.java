@@ -13,7 +13,8 @@ import org.junit.experimental.theories.ParametersSuppliedBy;
 import org.junit.experimental.theories.PotentialAssignment;
 import org.junit.experimental.theories.PotentialAssignment.CouldNotGenerateValueException;
 import org.junit.runners.model.TestClass;
-
+import org.checkerframework.checker.index.qual.NonNegative;
+import org.checkerframework.checker.index.qual.LessThan;
 /**
  * A potentially incomplete list of value assignments for a method's formal
  * parameters
@@ -62,11 +63,13 @@ public class Assignments {
                 unassigned.size()), clazz);
     }
 
-    public Object[] getActualValues(int start, int stop) 
+    
+    public Object[] getActualValues(@NonNegative @LessThan("#2 + 1") int start, int stop) 
             throws CouldNotGenerateValueException {
-        Object[] values = new Object[stop - start];
-        for (int i = start; i < stop; i++) {
-            values[i - start] = assigned.get(i).getValue();
+        int length = stop - start;
+        Object[] values = new Object[length];
+        for (int j = 0; j < length; j++) {
+            values[j] = assigned.get(start + j).getValue();
         }
         return values;
     }
@@ -124,18 +127,37 @@ public class Assignments {
 
     public Object[] getConstructorArguments()
             throws CouldNotGenerateValueException {
-        return getActualValues(0, getConstructorParameterCount());
+        @NonNegative int count = getConstructorParameterCount();
+        // It is a false positive and I added a suppression because of that. Upon removing the suppression, 
+        // it throws an error where the checker requires that "0<count+1" should hold
+        // which does hold because count is annotated NonNegative. 
+        // However, the checker is unable to verify it.
+        @SuppressWarnings("index:argument")
+        Object[] constructorArguments = getActualValues(0, count);
+        return constructorArguments;
     }
 
     public Object[] getMethodArguments() throws CouldNotGenerateValueException {
-        return getActualValues(getConstructorParameterCount(), assigned.size());
+        @NonNegative int start = getConstructorParameterCount();
+        int stop = assigned.size();
+        if (start > stop) {
+            throw new IllegalStateException("getMethodArguments() called before all "
+                    + start + " constructor parameters were assigned (only " + stop + " are)"); // true positive
+        }
+        return getActualValues(start, stop);
     }
 
     public Object[] getAllArguments() throws CouldNotGenerateValueException {
-        return getActualValues(0, assigned.size());
+        @NonNegative int assignedSize=assigned.size();
+        // False positive: getActualValues requires start < stop + 1, here 0 < assignedSize + 1.
+        // This always holds because assignedSize is a List size and is therefore >= 0
+        @SuppressWarnings("index:argument")
+        Object[] allArguments = getActualValues(0, assignedSize);
+        return allArguments;
     }
 
-    private int getConstructorParameterCount() {
+
+    private @NonNegative int getConstructorParameterCount() {
         List<ParameterSignature> signatures = ParameterSignature
                 .signatures(clazz.getOnlyConstructor());
         int constructorParameterCount = signatures.size();

@@ -11,7 +11,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
-
+import org.checkerframework.checker.index.qual.NonNegative;
 /**
  * Miscellaneous functions dealing with {@code Throwable}.
  *
@@ -84,10 +84,9 @@ public final class Throwables {
 
     private static List<String> getTrimmedStackTraceLines(Throwable exception) {
         List<StackTraceElement> stackTraceElements = Arrays.asList(exception.getStackTrace());
-        int linesToInclude = stackTraceElements.size();
-
         State state = State.PROCESSING_OTHER_CODE;
-        for (StackTraceElement stackTraceElement : asReversedList(stackTraceElements)) {
+        for (int linesToInclude = stackTraceElements.size(); linesToInclude > 0; linesToInclude--) {
+            StackTraceElement stackTraceElement = stackTraceElements.get(linesToInclude - 1);
             state = state.processStackTraceElement(stackTraceElement);
             if (state == State.DONE) {
                 List<String> trimmedLines = new ArrayList<String>(linesToInclude + 2);
@@ -100,7 +99,6 @@ public final class Throwables {
                 }
                 return trimmedLines;
             }
-            linesToInclude--;
         }
         return Collections.emptyList();
     }
@@ -130,8 +128,13 @@ public final class Throwables {
     private static List<String> getCauseStackTraceLines(Throwable exception) {
         if (exception.getCause() != null || hasSuppressed(exception)) {
             String fullTrace = getFullStackTrace(exception);
-            BufferedReader reader = new BufferedReader(
-                    new StringReader(fullTrace.substring(exception.toString().length())));
+            // True positive: fullTrace comes from exception.printStackTrace(), which normally
+            // starts with exception.toString(). A Throwable subclass can override either method
+            // so that fullTrace is shorter, and substring then throws
+            // StringIndexOutOfBoundsException. Preventing that would change behaviour.
+            @SuppressWarnings("index:argument")
+            String causeTrace = fullTrace.substring(exception.toString().length());
+            BufferedReader reader = new BufferedReader(new StringReader(causeTrace));
             List<String> causedByLines = new ArrayList<String>();
     
             try {
@@ -176,7 +179,7 @@ public final class Throwables {
             }
 
             @Override
-            public int size() {
+            public @NonNegative int size() {
                 return list.size();
             }
         };

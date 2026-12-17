@@ -1,5 +1,8 @@
 package org.junit;
 
+import org.checkerframework.checker.index.qual.IndexOrHigh;
+import org.checkerframework.checker.index.qual.NonNegative;
+
 /**
  * Thrown when an {@link org.junit.Assert#assertEquals(Object, Object) assertEquals(String, String)} fails.
  * Create and throw a <code>ComparisonFailure</code> manually if you want to show users the
@@ -76,7 +79,7 @@ public class ComparisonFailure extends AssertionError {
          * The maximum length for <code>expected</code> and <code>actual</code> strings to show. When
          * <code>contextLength</code> is exceeded, the Strings are shortened.
          */
-        private final int contextLength;
+        private final @NonNegative int contextLength;
         private final String expected;
         private final String actual;
 
@@ -86,7 +89,7 @@ public class ComparisonFailure extends AssertionError {
          * @param expected the expected string value
          * @param actual the actual string value
          */
-        public ComparisonCompactor(int contextLength, String expected, String actual) {
+        public ComparisonCompactor(@NonNegative int contextLength, String expected, String actual) {
             this.contextLength = contextLength;
             this.expected = expected;
             this.actual = actual;
@@ -105,54 +108,63 @@ public class ComparisonFailure extends AssertionError {
             }
         }
 
-        private String sharedPrefix() {
+        // Same loop as the old sharedPrefix(), but returns where the shared prefix ends instead of the prefix.
+        private @IndexOrHigh({"expected", "actual"}) int sharedPrefixEnd() {
             int end = Math.min(expected.length(), actual.length());
             for (int i = 0; i < end; i++) {
                 if (expected.charAt(i) != actual.charAt(i)) {
-                    return expected.substring(0, i);
+                    return i;
                 }
             }
-            return expected.substring(0, end);
+            return end;
         }
 
-        private String sharedSuffix(String prefix) {
-            int suffixLength = 0;
-            int maxSuffixLength = Math.min(expected.length() - prefix.length(),
-                    actual.length() - prefix.length()) - 1;
-            for (; suffixLength <= maxSuffixLength; suffixLength++) {
-                if (expected.charAt(expected.length() - 1 - suffixLength)
-                        != actual.charAt(actual.length() - 1 - suffixLength)) {
-                    break;
-                }
+        // Same loop as the old sharedSuffix(), but returns where the shared suffix starts in source instead of the suffix.
+        private @IndexOrHigh("#1") int sharedSuffixStart(String source, String other, @IndexOrHigh({"#1", "#2"}) int prefixEnd) {
+            int sourceIndex = source.length() - 1;
+            int otherIndex = other.length() - 1;
+            while (sourceIndex >= prefixEnd && otherIndex >= prefixEnd
+                    && source.charAt(sourceIndex) == other.charAt(otherIndex)) {
+                sourceIndex--;
+                otherIndex--;
             }
-            return expected.substring(expected.length() - suffixLength);
+            return sourceIndex + 1;
         }
 
         private class DiffExtractor {
             private final String sharedPrefix;
             private final String sharedSuffix;
+            private final @IndexOrHigh({"expected", "actual"}) int prefixEnd;
+            private final @IndexOrHigh("expected") int expectedSuffixStart;
+            private final @IndexOrHigh("actual") int actualSuffixStart;
 
             /**
              * Can not be instantiated outside {@link org.junit.ComparisonFailure.ComparisonCompactor}.
              */
             private DiffExtractor() {
-                sharedPrefix = sharedPrefix();
-                sharedSuffix = sharedSuffix(sharedPrefix);
+                // Semantics preserving: sharedPrefix and sharedSuffix are the same strings as before. The indexes
+                // kept alongside them are exactly the begin and end that extractDiff used to compute.
+                prefixEnd = sharedPrefixEnd();
+                expectedSuffixStart = sharedSuffixStart(expected, actual, prefixEnd);
+                actualSuffixStart = sharedSuffixStart(actual, expected, prefixEnd);
+                sharedPrefix = expected.substring(0, prefixEnd);
+                sharedSuffix = expected.substring(expectedSuffixStart);
             }
 
             public String expectedDiff() {
-                return extractDiff(expected);
+                return extractDiff(expected, prefixEnd, expectedSuffixStart);
             }
 
             public String actualDiff() {
-                return extractDiff(actual);
+                return extractDiff(actual, prefixEnd, actualSuffixStart);
             }
 
             public String compactPrefix() {
-                if (sharedPrefix.length() <= contextLength) {
+                int begin = sharedPrefix.length() - contextLength;
+                if (begin <= 0) {
                     return sharedPrefix;
                 }
-                return ELLIPSIS + sharedPrefix.substring(sharedPrefix.length() - contextLength);
+                return ELLIPSIS + sharedPrefix.substring(begin);
             }
 
             public String compactSuffix() {
@@ -162,9 +174,8 @@ public class ComparisonFailure extends AssertionError {
                 return sharedSuffix.substring(0, contextLength) + ELLIPSIS;
             }
 
-            private String extractDiff(String source) {
-                return DIFF_START + source.substring(sharedPrefix.length(), source.length() - sharedSuffix.length())
-                        + DIFF_END;
+            private String extractDiff(String source, @IndexOrHigh("#1") int begin, @IndexOrHigh("#1") int end) {
+                return DIFF_START + source.substring(begin, end) + DIFF_END;
             }
         }
     }

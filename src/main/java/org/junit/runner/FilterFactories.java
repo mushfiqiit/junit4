@@ -22,8 +22,9 @@ class FilterFactories {
         Description topLevelDescription = request.getRunner().getDescription();
         String[] tuple;
 
-        if (filterSpec.contains("=")) {
-            tuple = filterSpec.split("=", 2);
+        int separator = filterSpec.indexOf('=');
+        if (separator >= 0) {
+            tuple = new String[]{ filterSpec.substring(0, separator), filterSpec.substring(separator + 1) };
         } else {
             tuple = new String[]{ filterSpec, "" };
         }
