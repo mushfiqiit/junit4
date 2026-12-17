@@ -160,7 +160,7 @@ public class Assignments {
     private @NonNegative int getConstructorParameterCount() {
         List<ParameterSignature> signatures = ParameterSignature
                 .signatures(clazz.getOnlyConstructor());
-        @NonNegative int constructorParameterCount = signatures.size();
+        int constructorParameterCount = signatures.size();
         return constructorParameterCount;
     }
 
